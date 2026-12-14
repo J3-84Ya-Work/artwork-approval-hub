@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Palette taken from the press floor: process inks drive meaning.
+   cyan = factory is working, yellow = waiting on the customer, magenta = needs rework,
+   green = approved / released, violet = internal gate. Ink and plate carry everything else. */
+@theme {
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, "SF Mono", monospace;
+
+  --color-ink: #12151c;
+  --color-ink-2: #1a2030;
+  --color-ink-3: #2a3245;
+  --color-ink-mute: #98a2b6;
+  --color-plate: #f1f3f6;
+  --color-sheet: #ffffff;
+  --color-line: #dde2ea;
+  --color-line-2: #eaeef3;
+  --color-mute: #596377;
+
+  --color-cyan: #0a7ea8;
+  --color-cyan-soft: #e1f2f9;
+  --color-magenta: #c4206f;
+  --color-magenta-soft: #fbe5ef;
+  --color-yellow: #f2b705;
+  --color-yellow-soft: #fff2c4;
+  --color-yellow-ink: #6b4f00;
+  --color-green: #12805c;
+  --color-green-soft: #ddf2e9;
+  --color-violet: #5b4bc4;
+  --color-violet-soft: #ebe8fa;
+
+  --animate-pop: pop 0.18s ease-out;
+  --animate-rise: rise 0.22s ease-out;
+  --animate-stamp: stamp 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes stamp { 0% { opacity: 0; transform: scale(1.6) rotate(-8deg); } 60% { opacity: 1; transform: scale(0.94) rotate(-2deg); } 100% { transform: scale(1) rotate(-2deg); } }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+html { background: var(--color-plate); }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; border-radius: 6px; }
+dialog::backdrop { background: rgb(18 21 28 / 0.55); backdrop-filter: blur(2px); }
+::selection { background: var(--color-cyan-soft); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Lined paper under the proof canvas: a light table */
+.light-table {
+  background-color: #1b1f2a;
+  background-image: linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.scroll-dark { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.22) transparent; }
+.scroll-dark::-webkit-scrollbar { width: 6px; }
+.scroll-dark::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.22); border-radius: 6px; }
+.scroll-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #c3cad6; border-radius: 8px; }
+
+/* A single-column grid must never be wider than its container: long names truncate instead of pushing the page sideways. */
+@layer base { .grid { grid-template-columns: minmax(0, 1fr); } }

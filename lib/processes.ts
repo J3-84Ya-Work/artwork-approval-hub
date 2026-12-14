@@ -1,0 +1,5 @@
+// The steps a job goes through after prepress. Prepress writes them on the proof footer; the system reads them back.
+export const PROCESSES = ["Offset printing", "Digital printing", "Hot foil", "Embossing", "Spot UV", "Aqueous varnish", "Lamination", "Die cutting", "Window patching", "Gluing", "Stamping", "Perforation"];
+const HINTS: [RegExp, string][] = [[/offset/i, "Offset printing"], [/digital/i, "Digital printing"], [/foil/i, "Hot foil"], [/emboss/i, "Embossing"], [/spot ?uv|uv/i, "Spot UV"], [/varnish/i, "Aqueous varnish"], [/lamin/i, "Lamination"], [/die|cut/i, "Die cutting"], [/window|patch/i, "Window patching"], [/glu/i, "Gluing"], [/stamp/i, "Stamping"], [/perfor/i, "Perforation"]];
+/** Simulated read of the process footer on a proof: picks the steps named in the job spec. A real build reads the code printed on the PDF. */
+export const scanProcesses = (spec: { process: string; finish: string; notes: string }) => PROCESSES.filter((p) => HINTS.some(([re, name]) => name === p && re.test(`${spec.process} ${spec.finish} ${spec.notes}`)));
